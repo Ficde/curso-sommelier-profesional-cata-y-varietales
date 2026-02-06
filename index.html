@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Cata y varietales</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos fundamentales de cata de vinos y varietales: fases sensoriales, sentidos implicados, objetivos de la cata e identidad de las principales uvas.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Análisis del método de cata, interpretación del color, aromas, equilibrio, persistencia, factores que influyen en el perfil varietal y rol de la subjetividad.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Situaciones reales de cata guiada, dificultades con aromas y varietales, errores frecuentes y aplicación de la cata en recomendaciones de servicio.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Prácticas de preparación de la cata, ejercicios de vista, olfato y boca, comparación de varietales, registro y uso profesional en el servicio al cliente.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+      // ===== ACTIVIDADES: Cata y Varietales ===
+
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+
+  sintesis: [
+    {
+      type: 'text',
+      badge: 'Cata',
+      title: 'Concepto de cata',
+      instruction: 'Explicá qué se entiende por cata de vinos.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('analisis sensorial') || v.includes('análisis sensorial')) c++;
+        if (v.includes('vista') || v.includes('olfato') || v.includes('gusto')) c++;
+        if (v.includes('caracteristicas') || v.includes('características') || v.includes('cualidades')) c++;
+        if (v.includes('vino')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en una evaluación sistemática usando los sentidos.',
+      explanation: 'La cata es el análisis sensorial del vino mediante la vista, el olfato y el gusto para identificar sus características.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Objetivo',
+      title: 'Objetivo de la cata',
+      instruction: 'Explicá cuál es el objetivo principal de la cata.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('reconocer') || v.includes('identificar')) &&
+          (v.includes('evaluar') || v.includes('valorar')) &&
+          (v.includes('cualidades') || v.includes('calidad') || v.includes('caracteristicas') || v.includes('características')) &&
+          v.includes('vino')
+        );
+      },
+      tutor: 'Pensá en para qué se analiza un vino.',
+      explanation: 'El objetivo es reconocer y evaluar las cualidades del vino.' // [file:22]
+    },
+    {
+      type: 'checklist',
+      badge: 'Sentidos',
+      title: 'Sentidos en la cata',
+      instruction: 'Marcá los sentidos utilizados en la cata.',
+      items: [
+        { text: 'Vista', correct: true },
+        { text: 'Olfato', correct: true },
+        { text: 'Gusto', correct: true },
+        { text: 'Oído', correct: false }
+      ],
+      tutor: 'Identificá los sentidos que aportan información del vino.',
+      explanation: 'La cata se basa en los sentidos de la vista, el olfato y el gusto.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Vista',
+      title: 'Fase visual',
+      instruction: 'Explicá qué se analiza en la fase visual.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('color') &&
+          (v.includes('intensidad') || v.includes('tonalidad')) &&
+          (v.includes('limpidez') || v.includes('brillo') || v.includes('claridad'))
+        );
+      },
+      tutor: 'Pensá en lo que se ve antes de oler o probar.',
+      explanation: 'Se observa color, intensidad y limpidez del vino.' // [file:22]
+    },
+    {
+      type: 'blanks',
+      badge: 'Olfato',
+      title: 'Origen de los aromas',
+      instruction:
+        'Completá las frases.<br><br>' +
+        'Los aromas primarios provienen de la __________.<br>' +
+        'Los aromas secundarios se originan en la __________.',
+      blanks: ['uva', 'fermentacion'],
+      tutor: 'Relacioná aromas con su origen.',
+      explanation: 'Los aromas primarios provienen de la uva, los secundarios de la fermentación y los terciarios de la crianza y evolución.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Gusto',
+      title: 'Fase gustativa',
+      instruction: 'Explicá qué se percibe en la fase gustativa.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('sabores') || v.includes('gusto')) &&
+          (v.includes('cuerpo') || v.includes('estructura')) &&
+          (v.includes('equilibrio') || v.includes('balance')) &&
+          (v.includes('persistencia') || v.includes('final'))
+        );
+      },
+      tutor: 'Pensá en boca y persistencia.',
+      explanation: 'Se perciben sabores, cuerpo, equilibrio y persistencia.' // [file:22]
+    },
+    {
+      type: 'checklist',
+      badge: 'Varietales',
+      title: 'Concepto de varietal',
+      instruction: 'Marcá afirmaciones correctas sobre varietales.',
+      items: [
+        { text: 'Se elaboran con una sola variedad', correct: true },
+        { text: 'Reflejan características de la uva', correct: true },
+        { text: 'Siempre son mezclas', correct: false }
+      ],
+      tutor: 'Pensá en identidad varietal.',
+      explanation: 'El varietal expresa la uva predominante y sus características.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Importancia',
+      title: 'Relevancia de los varietales',
+      instruction: 'Explicá por qué los varietales son relevantes.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('identidad') || v.includes('identificar')) &&
+          (v.includes('estilo') || v.includes('caracteristicas') || v.includes('características')) &&
+          v.includes('vino')
+        );
+      },
+      tutor: 'Pensá en diferenciación.',
+      explanation: 'Permiten identificar el estilo y características del vino.' // [file:22]
+    },
+    {
+      type: 'traffic',
+      badge: 'Método',
+      title: 'Afirmaciones sobre cata',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'La cata es solo subjetiva', color: 'red' },
+        { text: 'Sigue un orden definido', color: 'green' },
+        { text: 'Usa los sentidos', color: 'green' }
+      ],
+      tutor: 'Evaluá si existe método en la cata.',
+      explanation: 'La cata combina método (orden y técnica) y percepción sensorial.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Relación',
+      title: 'Cata y varietales',
+      instruction: 'Explicá cómo se relacionan la cata y los varietales.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('analisis') || v.includes('análisis') || v.includes('cata')) &&
+          (v.includes('caracteristicas') || v.includes('características') || v.includes('perfil')) &&
+          (v.includes('uva') || v.includes('varietal'))
+        );
+      },
+      tutor: 'Pensá en identificar la uva a través del vino.',
+      explanation: 'La cata permite reconocer las características propias de cada varietal.' // [file:22]
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Método',
+      title: 'Orden de la cata',
+      instruction: 'Analizá por qué la cata sigue un orden específico.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('orden') || v.includes('secuencia')) &&
+          (v.includes('evitar interferencias') || v.includes('no mezclar sensaciones') || v.includes('evaluacion clara') || v.includes('evaluación clara') || v.includes('progresiva'))
+        );
+      },
+      tutor: 'Pensá en evitar interferencias sensoriales.',
+      explanation: 'El orden permite una evaluación clara y progresiva del vino.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Color',
+      title: 'Interpretación del color',
+      instruction: 'Analizá qué información aporta el color del vino.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('color') &&
+          (v.includes('edad') || v.includes('joven') || v.includes('evolucion') || v.includes('evolución')) &&
+          (v.includes('tipo') || v.includes('estilo') || v.includes('posible evolucion') || v.includes('posible evolución'))
+        );
+      },
+      tutor: 'Relacioná color con evolución.',
+      explanation: 'El color indica edad, tipo y posible evolución del vino.' // [file:22]
+    },
+    {
+      type: 'checklist',
+      badge: 'Aromas',
+      title: 'Tipos de aromas',
+      instruction: 'Marcá tipos de aromas del vino.',
+      items: [
+        { text: 'Primarios', correct: true },
+        { text: 'Secundarios', correct: true },
+        { text: 'Terciarios', correct: true },
+        { text: 'Artificiales', correct: false }
+      ],
+      tutor: 'Pensá en origen natural del aroma.',
+      explanation: 'Los aromas se clasifican en primarios, secundarios y terciarios según su origen.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Equilibrio',
+      title: 'Equilibrio en boca',
+      instruction: 'Analizá qué se entiende por equilibrio en boca.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('equilibrio') &&
+          (v.includes('acidez') || v.includes('frescura')) &&
+          (v.includes('alcohol') || v.includes('calor')) &&
+          (v.includes('taninos') || v.includes('estructura'))
+        );
+      },
+      tutor: 'Pensá en armonía de sensaciones.',
+      explanation: 'Es la relación armónica entre acidez, alcohol y taninos.' // [file:22]
+    },
+    {
+      type: 'blanks',
+      badge: 'Persistencia',
+      title: 'Evaluación de la persistencia',
+      instruction:
+        'Completá las frases.<br><br>' +
+        'La persistencia mide el tiempo de __________.<br>' +
+        'Un vino largo deja sensaciones __________.',
+      blanks: ['duracion', 'prolongadas'],
+      tutor: 'Pensá en lo que queda luego de tragar.',
+      explanation: 'La persistencia mide la duración de las sensaciones; un vino largo deja sensaciones prolongadas en boca.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Varietales',
+      title: 'Reconocimiento del varietal',
+      instruction: 'Analizá cómo se reconoce un varietal en la cata.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('aromas') || v.includes('nariz')) &&
+          (v.includes('sabores') || v.includes('boca')) &&
+          (v.includes('caracteristicos') || v.includes('típicos') || v.includes('propios')) &&
+          v.includes('uva')
+        );
+      },
+      tutor: 'Pensá en perfiles típicos.',
+      explanation: 'Se reconoce por aromas y sabores característicos de la uva.' // [file:22]
+    },
+    {
+      type: 'checklist',
+      badge: 'Factores',
+      title: 'Factores que influyen en el perfil',
+      instruction: 'Marcá factores que influyen en el perfil varietal.',
+      items: [
+        { text: 'Clima', correct: true },
+        { text: 'Suelo', correct: true },
+        { text: 'Elaboración', correct: true },
+        { text: 'Azar', correct: false }
+      ],
+      tutor: 'Identificá factores técnicos reales.',
+      explanation: 'Clima, suelo y elaboración modifican la expresión del varietal.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Subjetividad',
+      title: 'Subjetividad en la cata',
+      instruction: 'Analizá el rol de la subjetividad en la cata.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('subjetividad') || v.includes('subjetivo')) &&
+          (v.includes('experiencia') || v.includes('memoria sensorial') || v.includes('entrenamiento')) &&
+          (v.includes('metodo') || v.includes('método') || v.includes('practica') || v.includes('práctica'))
+        );
+      },
+      tutor: 'Pensá en entrenamiento del catador.',
+      explanation: 'Existe subjetividad, pero se reduce con método, práctica y entrenamiento.' // [file:22]
+    },
+    {
+      type: 'traffic',
+      badge: 'Varietales',
+      title: 'Afirmaciones sobre varietales',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'Todos los varietales saben igual', color: 'red' },
+        { text: 'Cada uva tiene perfil propio', color: 'green' },
+        { text: 'La cata ayuda a diferenciarlos', color: 'green' }
+      ],
+      tutor: 'Evaluá la diversidad entre uvas.',
+      explanation: 'Cada varietal expresa rasgos únicos y la cata ayuda a diferenciarlos.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Entrenamiento',
+      title: 'Cata y entrenamiento',
+      instruction: 'Analizá por qué la cata requiere entrenamiento.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('practica') || v.includes('práctica') || v.includes('entrenamiento')) &&
+          (v.includes('memoria sensorial') || v.includes('memoria') || v.includes('registro')) &&
+          (v.includes('mejora la percepcion') || v.includes('mejora la percepción') || v.includes('reconocimiento'))
+        );
+      },
+      tutor: 'Pensá en memoria sensorial.',
+      explanation: 'El entrenamiento mejora la percepción y reconocimiento de vinos y varietales.' // [file:22]
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Cata guiada',
+      title: 'Inicio de una cata guiada',
+      instruction: 'Describí un escenario de cata guiada.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('cata guiada') || v.includes('grupo') || v.includes('degustacion') || v.includes('degustación')) &&
+          (v.includes('explica') || v.includes('guia') || v.includes('guía')) &&
+          (v.includes('fase visual') || v.includes('vista')) &&
+          (v.includes('olfato') || v.includes('nariz')) &&
+          (v.includes('gusto') || v.includes('boca'))
+        );
+      },
+      tutor: 'Pensá en explicar cada fase.',
+      explanation: 'Se guía al grupo siguiendo las fases de la cata: vista, olfato y gusto.' // [file:22]
+    },
+    {
+      type: 'traffic',
+      badge: 'Vista',
+      title: 'Evaluación visual',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'El color no aporta información', color: 'red' },
+        { text: 'La limpidez es importante', color: 'green' },
+        { text: 'El brillo indica defectos', color: 'red' }
+      ],
+      tutor: 'Evaluá qué se puede inferir visualmente.',
+      explanation: 'La vista aporta datos iniciales sobre estado y estilo del vino.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Aromas',
+      title: 'Dificultad con los aromas',
+      instruction: 'Describí un escenario donde cuesta identificar aromas.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('principiante') || v.includes('poca experiencia')) &&
+          (v.includes('confunde aromas') || v.includes('no reconoce') || v.includes('dificultad para identificar')) 
+        );
+      },
+      tutor: 'Pensá en falta de entrenamiento.',
+      explanation: 'Un catador principiante puede confundir aromas por falta de práctica y memoria olfativa.' // [file:22]
+    },
+    {
+      type: 'checklist',
+      badge: 'Reconocimiento',
+      title: 'Reconocer varietales',
+      instruction: 'Marcá acciones que ayudan a reconocer un varietal.',
+      items: [
+        { text: 'Comparar vinos', correct: true },
+        { text: 'Entrenar olfato', correct: true },
+        { text: 'Ignorar aromas', correct: false },
+        { text: 'Analizar boca', correct: true }
+      ],
+      tutor: 'Identificá prácticas útiles.',
+      explanation: 'La comparación, el entrenamiento del olfato y el análisis en boca mejoran el reconocimiento varietal.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Desequilibrio',
+      title: 'Desequilibrio en boca',
+      instruction: 'Describí un escenario de desequilibrio en boca.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('acidez excesiva') || v.includes('mucha acidez') || v.includes('desbalanceado') || v.includes('desequilibrio')) &&
+          (v.includes('agresivo') || v.includes('punzante') || v.includes('molesto')) 
+        );
+      },
+      tutor: 'Pensá en sensaciones extremas.',
+      explanation: 'Un vino con acidez excesiva resulta agresivo y desequilibrado en boca.' // [file:22]
+    },
+    {
+      type: 'traffic',
+      badge: 'Persistencia',
+      title: 'Persistencia en la práctica',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'Mayor persistencia indica mayor calidad', color: 'green' },
+        { text: 'Todos los vinos son largos', color: 'red' },
+        { text: 'La persistencia se mide en boca', color: 'green' }
+      ],
+      tutor: 'Evaluá la duración de las sensaciones.',
+      explanation: 'La persistencia es un indicador clave de calidad pero no todos los vinos son largos.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Confusión',
+      title: 'Confusión entre varietales',
+      instruction: 'Describí un escenario de confusión entre varietales.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('varietales similares') || v.includes('dos uvas') || v.includes('perfiles parecidos')) &&
+          (v.includes('duda') || v.includes('confusion') || v.includes('confusión'))
+        );
+      },
+      tutor: 'Pensá en perfiles parecidos.',
+      explanation: 'Dos uvas con perfiles aromáticos y de estructura similares pueden generar duda en la identificación.' // [file:22]
+    },
+    {
+      type: 'checklist',
+      badge: 'Errores',
+      title: 'Errores en cata',
+      instruction: 'Marcá errores comunes en la cata.',
+      items: [
+        { text: 'No seguir orden', correct: true },
+        { text: 'Usar perfumes', correct: true },
+        { text: 'Anotar sensaciones', correct: false },
+        { text: 'Comparar vinos', correct: false }
+      ],
+      tutor: 'Identificá interferencias sensoriales.',
+      explanation: 'No seguir el orden y usar perfumes son errores que afectan la percepción del vino.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Servicio',
+      title: 'Recomendación varietal',
+      instruction: 'Explicá un escenario de recomendación varietal en servicio.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('cliente') || v.includes('consumidor')) &&
+          (v.includes('preferencias') || v.includes('gustos')) &&
+          (v.includes('perfil aromatico') || v.includes('perfil aromático') || v.includes('varietal')) &&
+          (v.includes('recomienda') || v.includes('sugiere'))
+        );
+      },
+      tutor: 'Pensá en gustos del cliente.',
+      explanation: 'Se recomienda un varietal según las preferencias aromáticas y de estilo del cliente.' // [file:22]
+    },
+    {
+      type: 'traffic',
+      badge: 'Impacto',
+      title: 'Impacto profesional de la cata',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'La cata mejora el servicio', color: 'green' },
+        { text: 'No requiere práctica', color: 'red' },
+        { text: 'Ayuda a identificar vinos', color: 'green' }
+      ],
+      tutor: 'Evaluá el impacto profesional de la cata.',
+      explanation: 'La cata mejora la selección, identificación y recomendación de vinos en el servicio.' // [file:22]
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Preparación',
+      title: 'Preparar una cata',
+      instruction: 'Marcá acciones previas a una cata.',
+      items: [
+        { text: 'Ambiente neutro', correct: true },
+        { text: 'Copas adecuadas', correct: true },
+        { text: 'Perfumes intensos', correct: false },
+        { text: 'Luz correcta', correct: true }
+      ],
+      tutor: 'Identificá condiciones que no interfieran.',
+      explanation: 'Un ambiente neutro, copas adecuadas y luz correcta garantizan una buena cata.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Vista',
+      title: 'Práctica visual',
+      instruction: 'Explicá cómo evaluar visualmente un vino.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('inclinar la copa') || v.includes('inclina la copa') || v.includes('sobre fondo claro')) &&
+          (v.includes('color') || v.includes('borde')) &&
+          (v.includes('limpidez') || v.includes('brillo'))
+        );
+      },
+      tutor: 'Pensá en observar sobre fondo claro.',
+      explanation: 'Se inclina la copa sobre fondo claro y se observa color, intensidad y limpidez.' // [file:22]
+    },
+    {
+      type: 'blanks',
+      badge: 'Olfato',
+      title: 'Ejercicio olfativo',
+      instruction:
+        'Completá las frases.<br><br>' +
+        'El primer olfato detecta aromas __________.<br>' +
+        'La agitación libera aromas __________.',
+      blanks: ['volatiles', 'complejos'],
+      tutor: 'Relacioná movimiento y liberación aromática.',
+      explanation: 'El primer olfato capta aromas volátiles y, tras la agitación, se liberan aromas más complejos.' // [file:22]
+    },
+    {
+      type: 'traffic',
+      badge: 'Boca',
+      title: 'Buenas prácticas en boca',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'Se evalúa estructura y equilibrio', color: 'green' },
+        { text: 'Se traga sin analizar', color: 'red' },
+        { text: 'Se percibe persistencia', color: 'green' }
+      ],
+      tutor: 'Evaluá qué se analiza realmente en boca.',
+      explanation: 'En boca se analiza estructura, equilibrio y persistencia, no se trata solo de tragar.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Comparación',
+      title: 'Comparar dos varietales',
+      instruction: 'Explicá cómo comparar dos varietales.',
+      validation: (raw) => {
+          const v = normalizar(raw);
+          return (
+            (v.includes('comparar') || v.includes('lado a lado') || v.includes('paralelo')) &&
+            (v.includes('aromas') || v.includes('nariz')) &&
+            (v.includes('sabores') || v.includes('boca')) &&
+            (v.includes('estructura') || v.includes('cuerpo'))
+          );
+      },
+      tutor: 'Pensá en similitudes y diferencias.',
+      explanation: 'Se comparan aromas, sabores y estructura para identificar similitudes y diferencias entre varietales.' // [file:22]
+    },
+    {
+      type: 'checklist',
+      badge: 'Entrenamiento',
+      title: 'Prácticas de entrenamiento',
+      instruction: 'Marcá prácticas para entrenar la cata.',
+      items: [
+        { text: 'Catar regularmente', correct: true },
+        { text: 'Usar aromas', correct: true },
+        { text: 'Anotar sensaciones', correct: true },
+        { text: 'Improvisar', correct: false }
+      ],
+      tutor: 'Identificá hábitos de mejora.',
+      explanation: 'La práctica regular, el uso de kits de aromas y el registro de sensaciones mejoran la percepción.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Registro',
+      title: 'Importancia del registro',
+      instruction: 'Explicá por qué es importante registrar la cata.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('anotar') || v.includes('registro') || v.includes('ficha de cata')) &&
+          (v.includes('memoria') || v.includes('recordar') || v.includes('comparar')) &&
+          (v.includes('aprendizaje') || v.includes('experiencias previas'))
+        );
+      },
+      tutor: 'Pensá en aprendizaje acumulativo.',
+      explanation: 'Registrar la cata permite comparar y aprender de experiencias previas.' // [file:22]
+    },
+    {
+      type: 'traffic',
+      badge: 'Varietales',
+      title: 'Evaluación de varietales',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'Cada varietal tiene perfil propio', color: 'green' },
+        { text: 'Todos se expresan igual', color: 'red' },
+        { text: 'La cata ayuda a reconocerlos', color: 'green' }
+      ],
+      tutor: 'Evaluá la diversidad varietal.',
+      explanation: 'Los varietales expresan identidad propia y la cata es la herramienta para reconocerlos.' // [file:22]
+    },
+    {
+      type: 'text',
+      badge: 'Servicio',
+      title: 'Aplicar la cata en servicio',
+      instruction: 'Explicá cómo aplicar la cata en el servicio.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('recomendar') || v.includes('asesorar')) &&
+          (v.includes('cliente') || v.includes('comensal')) &&
+          (v.includes('segun') || v.includes('según')) &&
+          (v.includes('perfil del vino') || v.includes('gustos') || v.includes('preferencias'))
+        );
+      },
+      tutor: 'Pensá en asesorar al cliente.',
+      explanation: 'La cata ayuda a recomendar vinos adecuados al perfil del vino y a los gustos del cliente.' // [file:22]
+    },
+    {
+      type: 'checklist',
+      badge: 'Síntesis',
+      title: 'Cata y varietales: claves prácticas',
+      instruction: 'Marcá conceptos clave de cata y varietales.',
+      items: [
+        { text: 'Análisis sensorial', correct: true },
+        { text: 'Identidad varietal', correct: true },
+        { text: 'Consumo automático', correct: false },
+        { text: 'Entrenamiento', correct: true }
+      ],
+      tutor: 'Identificá conceptos que sostienen la práctica profesional.',
+      explanation: 'Análisis sensorial, identidad varietal y entrenamiento integran la práctica profesional de cata y varietales.' // [file:22]
+    }
+  ]
+
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
